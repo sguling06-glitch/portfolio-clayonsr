@@ -1,0 +1,380 @@
+﻿<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Clayonsr</title>
+  <meta name="description" content="Semua karya — poster, video short, long video, gaming video, dan typography." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <div class="page-ambient" aria-hidden="true">
+    <div class="ambient-orb ambient-orb-a"></div>
+    <div class="ambient-orb ambient-orb-b"></div>
+  </div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="navbar-brand">
+      <span class="navbar-brand-dot"></span>
+      Clayonsr
+    </a>
+    <ul class="navbar-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#tools">Tools</a></li>
+      <li><a href="portfolio.html" class="active">Portfolio</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">
+        <svg class="sun-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="moon-icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <a href="index.html#contact" class="btn btn-primary btn-3d" style="padding:7px 16px;font-size:12px;border-radius:var(--radius);">Hire Me</a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <div class="mobile-drawer-inner">
+      <a href="index.html">Home</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#tools">Tools</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+  </div>
+
+  <main class="page-content">
+
+    <!-- PAGE HEADER -->
+    <div style="padding: 80px 32px 48px; position: relative; z-index: 2;">
+      <div class="container">
+        <span class="section-label fade-up">All Works</span>
+        <h1 style="font-size: clamp(32px, 5vw, 60px); font-weight: 800; letter-spacing: -2px; line-height: 1.05; margin-bottom: 14px;" class="fade-up d1">Portfolio</h1>
+        <p style="font-size: 15px; color: var(--text-2); line-height: 1.65; max-width: 480px;" class="fade-up d2">
+          Semua karya yang pernah gue bikin — poster, video pendek,
+          video panjang, gaming content, sampai typography.
+        </p>
+      </div>
+    </div>
+
+    <!-- FILTER + CARDS -->
+    <section style="padding: 0 32px 96px; position: relative; z-index: 2;">
+      <div class="container">
+
+        <!-- Filters -->
+        <div class="pf-filters fade-up" style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px;">
+          <button class="pf-filter active" data-filter="all">Semua</button>
+          <button class="pf-filter" data-filter="poster">Poster</button>
+          <button class="pf-filter" data-filter="short">Short Video</button>
+          <button class="pf-filter" data-filter="long">Long Video</button>
+        </div>
+
+        <div class="pf-count fade-up d1" style="font-size: 12px; color: var(--text-3); margin-bottom: 32px;">Menampilkan <span id="pfCount" style="color: var(--text-2); font-weight: 600;">0</span> karya</div>
+
+        <!-- CARDS GRID - Pake work-card dari style.css -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;" id="pfGrid">
+
+          <!-- POSTER 1 -->
+          <div class="pf-item" data-cat="poster" style="animation: pfItemIn 0.42s cubic-bezier(0.34, 1.2, 0.64, 1) both;">
+            <a href="https://www.instagram.com/p/DYhfPl2TQbt/" target="_blank" rel="noopener noreferrer" class="work-card" style="display: block; height: 280px; border-radius: var(--radius-lg); overflow: hidden; position: relative; border: 1px solid var(--border); background: var(--bg-2); transition: transform var(--transition), border-color var(--transition);">
+              <div class="work-card-bg" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 64px; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);" aria-hidden="true">📱</div>
+              <div class="work-card-overlay" style="position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 30%, rgba(0,0,0,0.85) 100%);"></div>
+              <div class="work-card-body" style="position: absolute; bottom: 0; left: 0; right: 0; padding: 20px; z-index: 2;">
+                <div class="work-card-cat" style="font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 6px;">Instagram</div>
+                <div class="work-card-title" style="font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 8px;">Project 1</div>
+                <div class="work-card-tags" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="work-card-tag" style="padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 500; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.7);">Canva</span><span class="work-card-tag" style="padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 500; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.7);">Typography</span></div>
+              </div>
+            </a>
+          </div>
+
+          <!-- POSTER 2 -->
+          <div class="pf-item" data-cat="poster">
+            <a href="https://www.instagram.com/p/DYhfv6ykzFC/" target="_blank" rel="noopener noreferrer" class="work-card" style="display: block; height: 280px; border-radius: var(--radius-lg); overflow: hidden; position: relative; border: 1px solid var(--border); background: var(--bg-2);">
+              <div class="work-card-bg" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 64px; background: linear-gradient(135deg, #0d0d0d 0%, #1a0a2e 50%, #2d1b69 100%);" aria-hidden="true">🎨</div>
+              <div class="work-card-overlay" style="position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 30%, rgba(0,0,0,0.85) 100%);"></div>
+              <div class="work-card-body" style="position: absolute; bottom: 0; left: 0; right: 0; padding: 20px; z-index: 2;">
+                <div class="work-card-cat" style="font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 6px;">Instagram</div>
+                <div class="work-card-title" style="font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 8px;">Project 2</div>
+                <div class="work-card-tags" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="work-card-tag" style="padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 500; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.7);">Canva</span><span class="work-card-tag" style="padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 500; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.7);">Typography</span></div>
+              </div>
+            </a>
+          </div>
+
+          <!-- POSTER 3 -->
+          <div class="pf-item" data-cat="poster">
+            <a href="https://www.instagram.com/p/DLCojcQz0Qn/" target="_blank" rel="noopener noreferrer" class="work-card" style="display: block; height: 280px; border-radius: var(--radius-lg); overflow: hidden; position: relative; border: 1px solid var(--border); background: var(--bg-2);">
+              <div class="work-card-bg" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 64px; background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);" aria-hidden="true">✍️</div>
+              <div class="work-card-overlay" style="position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 30%, rgba(0,0,0,0.85) 100%);"></div>
+              <div class="work-card-body" style="position: absolute; bottom: 0; left: 0; right: 0; padding: 20px; z-index: 2;">
+                <div class="work-card-cat" style="font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 6px;">Instagram</div>
+                <div class="work-card-title" style="font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 8px;">Project 3</div>
+                <div class="work-card-tags" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="work-card-tag" style="padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 500; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.7);">Ibis Paint</span><span class="work-card-tag" style="padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 500; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.7);">Typography</span></div>
+              </div>
+            </a>
+          </div>
+
+          <!-- SHORT VIDEO 1 - TikTok -->
+          <div class="pf-item" data-cat="short">
+            <a href="https://www.tiktok.com/@vexyntrixx.2/video/7618374761571175687" target="_blank" rel="noopener noreferrer" class="work-card" style="display: block; height: 280px; border-radius: var(--radius-lg); overflow: hidden; position: relative; border: 1px solid var(--border); background: var(--bg-2);">
+              <div class="work-card-bg" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 64px; background: linear-gradient(135deg, #1a0533 0%, #2d0a5e 50%, #4a0080 100%);" aria-hidden="true">🎵</div>
+              <div class="work-card-overlay" style="position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 30%, rgba(0,0,0,0.85) 100%);"></div>
+              <div class="work-card-body" style="position: absolute; bottom: 0; left: 0; right: 0; padding: 20px; z-index: 2;">
+                <div class="work-card-cat" style="font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 6px;">TikTok</div>
+                <div class="work-card-title" style="font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 8px;">Project 4</div>
+                <div class="work-card-tags" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="work-card-tag" style="padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 500; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.7);">CapCut</span><span class="work-card-tag" style="padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 500; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.7);">Transitions</span></div>
+              </div>
+            </a>
+          </div>
+
+          <!-- SHORT VIDEO 2 - Instagram Reel -->
+          <div class="pf-item" data-cat="short">
+            <a href="https://www.instagram.com/reel/DK3TdxORlmH/" target="_blank" rel="noopener noreferrer" class="work-card" style="display: block; height: 280px; border-radius: var(--radius-lg); overflow: hidden; position: relative; border: 1px solid var(--border); background: var(--bg-2);">
+              <div class="work-card-bg" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 64px; background: linear-gradient(135deg, #00c4cc 0%, #7d2ae8 50%, #4a0080 100%);" aria-hidden="true">🎬</div>
+              <div class="work-card-overlay" style="position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 30%, rgba(0,0,0,0.85) 100%);"></div>
+              <div class="work-card-body" style="position: absolute; bottom: 0; left: 0; right: 0; padding: 20px; z-index: 2;">
+                <div class="work-card-cat" style="font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 6px;">Instagram</div>
+                <div class="work-card-title" style="font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 8px;">Project 5</div>
+                <div class="work-card-tags" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="work-card-tag" style="padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 500; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.7);">Alight Motion</span><span class="work-card-tag" style="padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 500; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.7);">Motion</span></div>
+              </div>
+            </a>
+          </div>
+
+          <!-- SHORT VIDEO 3 -->
+          <div class="pf-item" data-cat="poster">
+            <a href="https://www.instagram.com/p/DIgvp-VpV_m/" target="_blank" rel="noopener noreferrer" class="work-card" style="display: block; height: 280px; border-radius: var(--radius-lg); overflow: hidden; position: relative; border: 1px solid var(--border); background: var(--bg-2);">
+              <div class="work-card-bg" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 64px; background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #2a2a2a 100%);" aria-hidden="true">⚡</div>
+              <div class="work-card-overlay" style="position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 30%, rgba(0,0,0,0.85) 100%);"></div>
+              <div class="work-card-body" style="position: absolute; bottom: 0; left: 0; right: 0; padding: 20px; z-index: 2;">
+                <div class="work-card-cat" style="font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 6px;">Instagram</div>
+                <div class="work-card-title" style="font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 8px;">Project 6</div>
+                <div class="work-card-tags" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="work-card-tag" style="padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 500; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.7);">CapCut</span><span class="work-card-tag" style="padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 500; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.7);">Visual FX</span></div>
+              </div>
+            </a>
+          </div>
+
+          <!-- SHORT VIDEO 4 -->
+          <div class="pf-item" data-cat="poster">
+            <a href="https://www.instagram.com/p/DHizPK_zdxT/" target="_blank" rel="noopener noreferrer" class="work-card" style="display: block; height: 280px; border-radius: var(--radius-lg); overflow: hidden; position: relative; border: 1px solid var(--border); background: var(--bg-2);">
+              <div class="work-card-bg" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 64px; background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);" aria-hidden="true">🎥</div>
+              <div class="work-card-overlay" style="position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 30%, rgba(0,0,0,0.85) 100%);"></div>
+              <div class="work-card-body" style="position: absolute; bottom: 0; left: 0; right: 0; padding: 20px; z-index: 2;">
+                <div class="work-card-cat" style="font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 6px;">Instagram</div>
+                <div class="work-card-title" style="font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 8px;">Project 7</div>
+                <div class="work-card-tags" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="work-card-tag" style="padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 500; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.7);">CapCut</span><span class="work-card-tag" style="padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 500; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.7);">Color Grading</span></div>
+              </div>
+            </a>
+          </div>
+
+          <!-- LONG VIDEO 1 -->
+          <div class="pf-item" data-cat="short">
+            <a href="https://www.youtube.com/watch?v=tOi1b2pXr48" target="_blank" rel="noopener noreferrer" class="work-card" style="display: block; height: 280px; border-radius: var(--radius-lg); overflow: hidden; position: relative; border: 1px solid var(--border); background: var(--bg-2);">
+              <img src="https://img.youtube.com/vi/tOi1b2pXr48/mqdefault.jpg" alt="Project 8" onerror="this.style.display='none'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" />
+              <div class="work-card-overlay" style="position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 30%, rgba(0,0,0,0.85) 100%);"></div>
+              <div class="work-card-body" style="position: absolute; bottom: 0; left: 0; right: 0; padding: 20px; z-index: 2;">
+                <div class="work-card-cat" style="font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 6px;">YouTube</div>
+                <div class="work-card-title" style="font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 8px;">Project 8</div>
+                <div class="work-card-tags" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="work-card-tag" style="padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 500; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.7);">Storytelling</span><span class="work-card-tag" style="padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 500; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.7);">Premiere Pro</span></div>
+              </div>
+            </a>
+          </div>
+
+          <!-- LONG VIDEO 2 -->
+          <div class="pf-item" data-cat="short">
+            <a href="https://www.youtube.com/watch?v=O6RuQrpksd8" target="_blank" rel="noopener noreferrer" class="work-card" style="display: block; height: 280px; border-radius: var(--radius-lg); overflow: hidden; position: relative; border: 1px solid var(--border); background: var(--bg-2);">
+              <img src="https://img.youtube.com/vi/O6RuQrpksd8/mqdefault.jpg" alt="Project 9" onerror="this.style.display='none'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" />
+              <div class="work-card-overlay" style="position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 30%, rgba(0,0,0,0.85) 100%);"></div>
+              <div class="work-card-body" style="position: absolute; bottom: 0; left: 0; right: 0; padding: 20px; z-index: 2;">
+                <div class="work-card-cat" style="font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 6px;">YouTube</div>
+                <div class="work-card-title" style="font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 8px;">Project 9</div>
+                <div class="work-card-tags" style="display: flex; gap: 6px; flex-wrap: wrap;"><span class="work-card-tag" style="padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 500; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.7);">Cinematic</span><span class="work-card-tag" style="padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 500; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.7);">Color Grading</span></div>
+              </div>
+            </a>
+          </div>
+
+          <!-- PROJECT 10 - YouTube: MOST EVIL CHARACTER 147K views -->
+          <div class="pf-item" data-cat="short">
+            <a href="https://www.youtube.com/watch?v=Intz396491o" target="_blank" rel="noopener noreferrer" class="work-card" style="display:block;height:280px;border-radius:var(--radius-lg);overflow:hidden;position:relative;border:1px solid var(--border);background:var(--bg-2);transition:transform var(--transition),border-color var(--transition);">
+              <img src="https://img.youtube.com/vi/Intz396491o/mqdefault.jpg" alt="Project 10" onerror="this.style.display='none'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" />
+              <div class="work-card-overlay" style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 30%,rgba(0,0,0,0.85) 100%);"></div>
+              <div class="work-card-body" style="position:absolute;bottom:0;left:0;right:0;padding:20px;z-index:2;">
+                <div class="work-card-cat" style="font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:6px;">YouTube · 147K Views</div>
+                <div class="work-card-title" style="font-size:16px;font-weight:700;color:#fff;margin-bottom:8px;">Project 10</div>
+                <div style="display:flex;gap:6px;"><span style="padding:3px 8px;border-radius:999px;font-size:10px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.7);">Premiere Pro</span></div>
+              </div>
+            </a>
+          </div>
+
+          <!-- PROJECT 11 - YouTube: bantai-bantai katanya 2.26K views -->
+          <div class="pf-item" data-cat="short">
+            <a href="https://www.youtube.com/watch?v=QgVuHrRb0Gk" target="_blank" rel="noopener noreferrer" class="work-card" style="display:block;height:280px;border-radius:var(--radius-lg);overflow:hidden;position:relative;border:1px solid var(--border);background:var(--bg-2);transition:transform var(--transition),border-color var(--transition);">
+              <img src="https://img.youtube.com/vi/QgVuHrRb0Gk/mqdefault.jpg" alt="Project 11" onerror="this.style.display='none'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" />
+              <div class="work-card-overlay" style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 30%,rgba(0,0,0,0.85) 100%);"></div>
+              <div class="work-card-body" style="position:absolute;bottom:0;left:0;right:0;padding:20px;z-index:2;">
+                <div class="work-card-cat" style="font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:6px;">YouTube</div>
+                <div class="work-card-title" style="font-size:16px;font-weight:700;color:#fff;margin-bottom:8px;">Project 11</div>
+                <div style="display:flex;gap:6px;"><span style="padding:3px 8px;border-radius:999px;font-size:10px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.7);">CapCut</span></div>
+              </div>
+            </a>
+          </div>
+
+          <!-- PROJECT 12 - YouTube: fullnya besok yah 1.5K views -->
+          <div class="pf-item" data-cat="short">
+            <a href="https://www.youtube.com/watch?v=e7QfNC4n3j4" target="_blank" rel="noopener noreferrer" class="work-card" style="display:block;height:280px;border-radius:var(--radius-lg);overflow:hidden;position:relative;border:1px solid var(--border);background:var(--bg-2);transition:transform var(--transition),border-color var(--transition);">
+              <img src="https://img.youtube.com/vi/e7QfNC4n3j4/mqdefault.jpg" alt="Project 12" onerror="this.style.display='none'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" />
+              <div class="work-card-overlay" style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 30%,rgba(0,0,0,0.85) 100%);"></div>
+              <div class="work-card-body" style="position:absolute;bottom:0;left:0;right:0;padding:20px;z-index:2;">
+                <div class="work-card-cat" style="font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:6px;">YouTube</div>
+                <div class="work-card-title" style="font-size:16px;font-weight:700;color:#fff;margin-bottom:8px;">Project 12</div>
+                <div style="display:flex;gap:6px;"><span style="padding:3px 8px;border-radius:999px;font-size:10px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.7);">CapCut</span></div>
+              </div>
+            </a>
+          </div>
+
+          <!-- PROJECT 13 - YouTube: Maen ML Trio -->
+          <div class="pf-item" data-cat="long">
+            <a href="https://www.youtube.com/watch?v=MfUFJssCDxY" target="_blank" rel="noopener noreferrer" class="work-card" style="display:block;height:280px;border-radius:var(--radius-lg);overflow:hidden;position:relative;border:1px solid var(--border);background:var(--bg-2);transition:transform var(--transition),border-color var(--transition);">
+              <img src="https://img.youtube.com/vi/MfUFJssCDxY/mqdefault.jpg" alt="Project 13" onerror="this.style.display='none'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" />
+              <div class="work-card-overlay" style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 30%,rgba(0,0,0,0.85) 100%);"></div>
+              <div class="work-card-body" style="position:absolute;bottom:0;left:0;right:0;padding:20px;z-index:2;">
+                <div class="work-card-cat" style="font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:6px;">YouTube</div>
+                <div class="work-card-title" style="font-size:16px;font-weight:700;color:#fff;margin-bottom:8px;">Project 13</div>
+                <div style="display:flex;gap:6px;"><span style="padding:3px 8px;border-radius:999px;font-size:10px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.7);">Premiere Pro</span></div>
+              </div>
+            </a>
+          </div>
+
+          <!-- PROJECT 14 - YouTube: DISURUH MAIN GAME KOMPETITIF -->
+          <div class="pf-item" data-cat="long">
+            <a href="https://www.youtube.com/watch?v=2nbE2NuDXHw" target="_blank" rel="noopener noreferrer" class="work-card" style="display:block;height:280px;border-radius:var(--radius-lg);overflow:hidden;position:relative;border:1px solid var(--border);background:var(--bg-2);transition:transform var(--transition),border-color var(--transition);">
+              <img src="https://img.youtube.com/vi/2nbE2NuDXHw/mqdefault.jpg" alt="Project 14" onerror="this.style.display='none'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" />
+              <div class="work-card-overlay" style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 30%,rgba(0,0,0,0.85) 100%);"></div>
+              <div class="work-card-body" style="position:absolute;bottom:0;left:0;right:0;padding:20px;z-index:2;">
+                <div class="work-card-cat" style="font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:6px;">YouTube</div>
+                <div class="work-card-title" style="font-size:16px;font-weight:700;color:#fff;margin-bottom:8px;">Project 14</div>
+                <div style="display:flex;gap:6px;"><span style="padding:3px 8px;border-radius:999px;font-size:10px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.7);">Premiere Pro</span></div>
+              </div>
+            </a>
+          </div>
+
+          <!-- PROJECT 15 - YouTube: FNAF tapi versi TIKUS -->
+          <div class="pf-item" data-cat="long">
+            <a href="https://www.youtube.com/watch?v=BhcOJeVIeNs" target="_blank" rel="noopener noreferrer" class="work-card" style="display:block;height:280px;border-radius:var(--radius-lg);overflow:hidden;position:relative;border:1px solid var(--border);background:var(--bg-2);transition:transform var(--transition),border-color var(--transition);">
+              <img src="https://img.youtube.com/vi/BhcOJeVIeNs/mqdefault.jpg" alt="Project 15" onerror="this.style.display='none'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" />
+              <div class="work-card-overlay" style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 30%,rgba(0,0,0,0.85) 100%);"></div>
+              <div class="work-card-body" style="position:absolute;bottom:0;left:0;right:0;padding:20px;z-index:2;">
+                <div class="work-card-cat" style="font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:6px;">YouTube</div>
+                <div class="work-card-title" style="font-size:16px;font-weight:700;color:#fff;margin-bottom:8px;">Project 15</div>
+                <div style="display:flex;gap:6px;"><span style="padding:3px 8px;border-radius:999px;font-size:10px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.7);">Premiere Pro</span></div>
+              </div>
+            </a>
+          </div>
+
+          <!-- PROJECT 16 - YouTube: BALIKAN DIAMOND -->
+          <div class="pf-item" data-cat="long">
+            <a href="https://www.youtube.com/watch?v=65NC7wjsqk4" target="_blank" rel="noopener noreferrer" class="work-card" style="display:block;height:280px;border-radius:var(--radius-lg);overflow:hidden;position:relative;border:1px solid var(--border);background:var(--bg-2);transition:transform var(--transition),border-color var(--transition);">
+              <img src="https://img.youtube.com/vi/65NC7wjsqk4/mqdefault.jpg" alt="Project 16" onerror="this.style.display='none'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" />
+              <div class="work-card-overlay" style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 30%,rgba(0,0,0,0.85) 100%);"></div>
+              <div class="work-card-body" style="position:absolute;bottom:0;left:0;right:0;padding:20px;z-index:2;">
+                <div class="work-card-cat" style="font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:6px;">YouTube</div>
+                <div class="work-card-title" style="font-size:16px;font-weight:700;color:#fff;margin-bottom:8px;">Project 16</div>
+                <div style="display:flex;gap:6px;"><span style="padding:3px 8px;border-radius:999px;font-size:10px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.7);">Premiere Pro</span></div>
+              </div>
+            </a>
+          </div>
+
+        </div>
+
+        <!-- Empty state -->
+        <div class="pf-empty hidden" id="pfEmpty" style="text-align: center; padding: 80px 20px;">
+          <div style="font-size: 40px; opacity: 0.4;">🔍</div>
+          <div style="font-size: 15px; font-weight: 600; color: var(--text-2); margin-top: 10px;">Belum ada karya di kategori ini</div>
+          <div style="font-size: 13px; color: var(--text-3);">Coba pilih kategori lain atau lihat semua karya.</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== YTJOBS SECTION ===== -->
+    <section style="padding: 0 32px 96px; position: relative; z-index: 2;">
+      <div class="container">
+        <div style="background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 32px 40px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px;">
+          <div>
+            <span class="section-label" style="margin-bottom: 4px;">More Work</span>
+            <h2 style="font-size: 24px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 8px;">Portofolio Lainnya</h2>
+            <p style="font-size: 14px; color: var(--text-2);">Lihat koleksi karya lengkap gue di YTJobs — termasuk proyek-proyek yang belum ditampilkan di sini.</p>
+          </div>
+          <a href="https://ytjobs.co/talent/profile/406465?r=12" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-3d" style="display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; padding: 12px 24px;">
+            <span>Lihat Semua Karya</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-brand">Clayonsr</div>
+    <div class="footer-sub">Poster · Video · Typography · Motion</div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="index.html">Home</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#services">Services</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <div class="footer-copy">© 2026 Clayonsr. Made with ❤️</div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+  
+  <script>
+    // Filter logic
+    document.addEventListener('DOMContentLoaded', () => {
+      const filters = document.querySelectorAll('.pf-filter');
+      const items = document.querySelectorAll('.pf-item');
+      const countEl = document.getElementById('pfCount');
+      const emptyEl = document.getElementById('pfEmpty');
+
+      function applyFilter(cat) {
+        let visible = 0;
+        items.forEach(item => {
+          const match = cat === 'all' || item.dataset.cat === cat;
+          item.style.display = match ? '' : 'none';
+          if (match) visible++;
+        });
+        if (countEl) countEl.textContent = visible;
+        if (emptyEl) emptyEl.classList.toggle('hidden', visible > 0);
+      }
+
+      applyFilter('all');
+
+      filters.forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (btn.classList.contains('active')) return;
+          filters.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          applyFilter(btn.dataset.filter);
+        });
+      });
+    });
+  </script>
+
+  <script src="main.js"></script>
+  <script src="bg3d.js"></script>
+</body>
+</html>
